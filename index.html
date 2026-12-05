@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DuitKu – Catatan Keuangan Pintar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<nav>
+ <div class="logo">💸 DuitKu</div>
+ <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</button>
+ <button data-v="trx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Transaksi</button>
+ <button data-v="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>Asisten</button>
+ <button data-v="bud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3zM3 7l3-4h12l3 4M16 13h2"/></svg>Anggaran</button>
+ <button data-v="wlt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v2H3V7zM5 9v9M10 9v9M14 9v9M19 9v9M3 21h18"/></svg>Harta</button>
+ <button data-v="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Menu</button>
+</nav>
+<main id="main"></main>
+</div>
+<button class="fab" id="fab" aria-label="Tambah transaksi">+</button>
+
+<div class="auth" id="auth"><div class="acard">
+ <div class="alogo">💸 DuitKu</div><div class="sub" style="margin-top:2px">Catatan keuangan pintar</div>
+ <div class="seg" id="a-seg"><button data-a="in" class="on">Masuk</button><button data-a="up">Daftar</button></div>
+ <label>Nama pengguna</label><input id="a-user" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="mis. budi">
+ <label>Kata sandi</label><div class="pw"><input id="a-pw" type="password" autocomplete="current-password" placeholder="••••••"><button type="button" class="x" id="a-eye" aria-label="Lihat kata sandi">👁️</button></div>
+ <div id="a-pw2box" style="display:none"><label>Ulangi kata sandi</label><input id="a-pw2" type="password" autocomplete="new-password" placeholder="••••••"></div>
+ <label class="chk" style="display:flex"><input type="checkbox" id="a-rem" checked><span>Ingat saya di perangkat ini</span></label>
+ <div id="a-msg"></div>
+ <button class="btn" id="a-go" style="width:100%;margin-top:16px">Masuk</button>
+ <button class="x" id="a-forgot" style="width:100%;margin-top:8px;font-size:13px">Lupa kata sandi?</button>
+ <div id="a-reset" class="due" style="display:none">Tanpa server, kata sandi tidak bisa dipulihkan. Kamu bisa menghapus akun ini beserta SEMUA datanya, lalu mendaftar ulang. Isi nama pengguna di atas, lalu ketuk tombol ini.<button class="btn ghost" id="a-del" style="width:100%;margin-top:8px;color:var(--out)">🗑 Hapus akun &amp; data</button></div>
+ <div class="sub" id="a-info" style="margin-top:14px;line-height:1.5"></div>
+</div></div>
+<div class="modal" id="modal"><div class="sheet">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:18px">Catat transaksi</h2><button class="x" id="close">✕</button></div>
+ <button class="btn ghost" id="scanbtn" style="width:100%;margin-top:12px">📷 Scan struk dengan kamera (AI)</button>
+ <button class="btn ghost" id="upbtn" style="width:100%;margin-top:8px">🖼️ Upload foto struk dari galeri</button>
+ <input type="file" id="file" accept="image/*" capture="environment" hidden><input type="file" id="file2" accept="image/*" hidden>
+ <div class="scan" id="scan">⏳ AI sedang membaca struk…</div>
+ <div class="seg five"><button class="o on" data-t="out">Keluar</button><button class="i" data-t="in">Masuk</button><button data-t="debt">Utang</button><button data-t="recv">Piutang</button><button data-t="asset">Aset</button></div>
+ <label>Jumlah (Rp)</label><input id="f-amt" class="amtin money" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+ <div id="f-refbox" style="display:none"><label>Pilih tindakan</label><select id="f-ref"></select></div><div id="f-catbox"><label id="f-catl">Kategori</label><select id="f-cat"></select></div>
+ <label id="f-notel">Catatan</label><input id="f-note" placeholder="mis. makan siang"><div id="f-duebox" style="display:none"><label>Jatuh tempo (opsional)</label><input id="f-due" type="date"></div><div id="f-ratebox" style="display:none"><label id="f-ratel">Bunga (opsional)</label><div style="display:flex;gap:8px"><input id="f-rate" type="text" inputmode="decimal" placeholder="0" autocomplete="off" style="flex:1"><select id="f-per" style="flex:1"><option value="d">% per hari</option><option value="m">% per bulan</option><option value="y">% per tahun</option></select></div><select id="f-mode" style="margin-top:8px;display:none"><option value="c">Bunga majemuk (bunga berbunga)</option><option value="s">Bunga tunggal (dari nilai awal)</option></select></div><label class="chk" id="f-cashbox"><input type="checkbox" id="f-cash" checked><span id="f-cashl"></span></label>
+ <div id="f-walbox"><label>Dompet</label><select id="f-wal"></select></div><label>Tanggal</label><input id="f-date" type="date"><label class="chk" id="f-repbox"><input type="checkbox" id="f-rep"><span>🔁 Ulangi otomatis tiap bulan</span></label>
+ <div id="warn"></div>
+ <button class="btn" id="save" style="width:100%;margin-top:18px">Simpan</button>
+</div></div>
+
+<div class="modal" id="m4"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="m4t" style="margin:0;font-size:18px"></h2><button class="x" id="m4x" aria-label="Tutup">✕</button></div><div id="m4b"></div></div></div>
+<div class="modal" id="m3"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:18px">Bukti transaksi ✅</h2><button class="x" id="m3x">✕</button></div><img id="rc-img" alt="Bukti transaksi" style="width:100%;margin-top:12px;border-radius:14px;border:1px solid var(--line)"><button class="btn" id="rc-dl" style="width:100%;margin-top:14px">⬇ Unduh bukti (PNG)</button></div></div>
+<script src="script.js"></script>
+</body>
+</html>
